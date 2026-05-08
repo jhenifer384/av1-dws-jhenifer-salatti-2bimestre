@@ -8,6 +8,7 @@
 // - Preparar a aplicação para ser exportada
 
 import express from "express";
+import cors from "cors";
 import tarefaRoutes from "./routes/tarefaRoutes.js";
 
 // Cria a aplicação Express
@@ -17,17 +18,14 @@ const app = express();
 // MIDDLEWARES
 // ========================================
 
-// Permite que o servidor entenda JSON enviado no corpo da requisição
+app.use(cors());
 app.use(express.json());
-
-// Middleware para parsing de dados URL-encoded (formulários)
 app.use(express.urlencoded({ extended: true }));
 
 // ========================================
 // ROTAS
 // ========================================
 
-// Rota inicial apenas para testar se a API está funcionando
 app.get("/", (req, res) => {
   res.json({
     mensagem: "API de tarefas funcionando!",
@@ -36,14 +34,8 @@ app.get("/", (req, res) => {
   });
 });
 
-// Registra as rotas de tarefas
 app.use(tarefaRoutes);
 
-// ========================================
-// TRATAMENTO DE ROTAS NÃO ENCONTRADAS
-// ========================================
-
-// Middleware para capturar rotas não definidas (404)
 app.use((req, res) => {
   res.status(404).json({
     erro: "Rota não encontrada",
@@ -52,5 +44,4 @@ app.use((req, res) => {
   });
 });
 
-// Exporta a aplicação configurada
 export default app;

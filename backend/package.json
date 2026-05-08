@@ -1,27 +1,18 @@
 {
-  "name": "js-basico",
+  "name": "av1-dsw-jhenifer-salatti-2bimestre-backend",
   "version": "1.0.0",
-  "main": "index.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "batata": "node src/index.js",
     "dev": "nodemon src/server.js",
-    "start": "node src/server.js"
+    "start": "node src/server.js",
+    "prisma": "prisma",
+    "generate": "npx prisma generate",
+    "migrate": "npx prisma migrate dev --name init"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/h-fcosta/js-basico.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/h-fcosta/js-basico/issues"
-  },
-  "homepage": "https://github.com/h-fcosta/js-basico#readme",
-  "description": "",
   "dependencies": {
+    "@prisma/client": "^7.7.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
     "express": "^5.2.1"
   },
   "devDependencies": {

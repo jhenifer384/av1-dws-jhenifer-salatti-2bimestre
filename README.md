@@ -1,231 +1,303 @@
-# API de Tarefas - Arquitetura MVC
+﻿# AV1 - Desenvolvimento Web Semestre 2 | Jhenifer Salatti
 
-## 📚 Sobre o Projeto
+Sistema completo de **Gerenciamento de Tarefas** desenvolvido com **React (SPA)** no frontend, **Node.js + Express** no backend, **Prisma** como ORM e **MySQL** como banco de dados.
 
-API REST para gerenciamento de tarefas, desenvolvida com **Node.js** e **Express**, seguindo o padrão de arquitetura **MVC (Model-View-Controller)**.
+---
 
-## 🏗️ Arquitetura MVC
+## 🎯 Objetivos Alcançados
 
-### O que é MVC?
+✅ **Frontend em React (SPA)** com Tailwind CSS
+✅ **Backend em Node.js** com Express
+✅ **Banco de dados MySQL**
+✅ **ORM Prisma** para modelagem de dados
+✅ **API REST** com CRUD completo
+✅ **Integração** front-end e back-end via HTTP
 
-MVC é um padrão de arquitetura que separa a aplicação em três camadas principais:
+---
 
-- **Model (Modelo)**: Gerencia os dados e a lógica de negócio
-- **View (Visão)**: Apresenta os dados ao usuário (no caso de APIs, são as respostas JSON)
-- **Controller (Controlador)**: Processa as requisições e coordena Model e View
-
-### Benefícios
-
-- ✅ **Separação de responsabilidades**: Cada camada tem uma função específica
-- ✅ **Manutenibilidade**: Código mais fácil de entender e modificar
-- ✅ **Escalabilidade**: Facilita a adição de novos recursos
-- ✅ **Testabilidade**: Permite testar cada camada independentemente
-- ✅ **Reutilização**: Código pode ser reutilizado em diferentes contextos
-
-## 📂 Estrutura do Projeto
+## 📂 Estrutura do Repositório
 
 ```
-api-base-2bimestre/
-├── src/
-│   ├── models/              # Camada de Dados
-│   │   └── tarefaModel.js   # Lógica de negócio das tarefas
-│   │
-│   ├── controllers/         # Camada de Controle
-│   │   └── tarefaController.js  # Processa requisições HTTP
-│   │
-│   ├── routes/              # Definição de Rotas
-│   │   └── tarefaRoutes.js  # Rotas da API
-│   │
-│   ├── views/               # Camada de Apresentação (para futuro frontend)
-│   │   └── README.md
-│   │
-│   ├── config/              # Configurações (vazio no momento)
-│   │
-│   ├── app.js               # Configuração do Express
-│   ├── server.js            # Inicialização do servidor
-│   ├── index.js             # Arquivo de teste (opcional)
-│   └── tarefas.js           # Arquivo antigo (pode ser removido)
+av1-dws-jhenifer-salatti-2bimestre/
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   │   └── prisma.js           # Configuração do Prisma
+│   │   ├── controllers/
+│   │   │   └── tarefaController.js # Lógica de requisições HTTP
+│   │   ├── models/
+│   │   │   └── tarefaModel.js      # Operações com banco de dados
+│   │   ├── routes/
+│   │   │   └── tarefaRoutes.js     # Definição de endpoints
+│   │   ├── app.js                  # Configuração da aplicação
+│   │   └── server.js               # Inicialização do servidor
+│   ├── prisma/
+│   │   ├── schema.prisma           # Modelo de dados
+│   │   └── migrations/             # Histórico de migrações
+│   ├── package.json
+│   ├── prisma.config.ts
+│   └── .env                        # Variáveis de ambiente (MySQL)
 │
-├── package.json
-└── README.md
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx                 # Componente principal (lista de tarefas)
+│   │   ├── index.css               # Estilos Tailwind CSS
+│   │   └── main.jsx                # Entrada da aplicação
+│   ├── package.json
+│   ├── vite.config.js              # Configuração do Vite + Tailwind
+│   └── index.html
+│
+└── README.md                        # Este arquivo
 ```
 
-## 🔄 Fluxo de uma Requisição
+---
 
+## 🔧 Configuração Inicial
+
+### 1. **Configurar o Banco de Dados MySQL**
+
+Certifique-se de ter um servidor MySQL rodando e atualize o arquivo `.env` no diretório `backend/`:
+
+```env
+DATABASE_URL="mysql://root:@localhost:3306/db_DSW_jhenifer_rodrigues_salatti_3TIA"
 ```
-Cliente → Rota → Controller → Model → Controller → Resposta JSON (View)
-```
 
-**Exemplo prático:**
+Ajuste:
+- `root` → seu usuário MySQL
+- `` → sua senha MySQL (deixar vazio se não houver)
+- `localhost:3306` → seu servidor e porta MySQL
+- `db_DSW_jhenifer_rodrigues_salatti_3TIA` → seu nome de banco de dados
 
-1. **Cliente** faz uma requisição: `GET /tarefas`
-2. **Rota** (`tarefaRoutes.js`) identifica a rota e chama o controller
-3. **Controller** (`tarefaController.js`) recebe a requisição
-4. **Controller** chama o **Model** (`tarefaModel.js`) para buscar os dados
-5. **Model** retorna os dados para o **Controller**
-6. **Controller** envia a resposta JSON de volta ao **Cliente**
-
-## 🚀 Como Executar
-
-### Instalação
+### 2. **Instalar Dependências do Backend**
 
 ```bash
+cd backend
 npm install
 ```
 
-### Iniciar o Servidor
+### 3. **Gerar Prisma Client**
 
 ```bash
+npx prisma generate
+```
+
+### 4. **Criar Tabelas no Banco de Dados (Primeira Execução)**
+
+```bash
+npx prisma migrate dev --name init
+```
+
+### 5. **Instalar Dependências do Frontend**
+
+```bash
+cd ../frontend
+npm install
+```
+
+---
+
+## 🚀 Executar a Aplicação
+
+### Backend (Porta 3000)
+
+```bash
+cd backend
 npm run dev
 ```
 
-O servidor estará rodando em: `http://localhost:3000`
+Saída esperada:
+```
+Servidor rodando em http://localhost:3000
+Conexão bem-sucedida com o banco de dados!
+```
+
+### Frontend (Porta 5173 padrão do Vite)
+
+Em outro terminal:
+
+```bash
+cd frontend
+npm run dev
+```
+
+Acesse em: **http://localhost:5173**
+
+---
 
 ## 📡 Endpoints da API
 
-### Listar todas as tarefas
+### **GET /tarefas**
+Lista todas as tarefas.
 
+**Exemplo:**
 ```http
-GET /tarefas
+GET http://localhost:3000/tarefas
 ```
 
-### Obter uma tarefa específica
+### **GET /tarefas/:id**
+Obtém uma tarefa específica pelo ID.
 
+**Exemplo:**
 ```http
-GET /tarefas/:id
+GET http://localhost:3000/tarefas/1
 ```
 
-### Criar uma nova tarefa
+---
 
+### **POST /tarefas**
+Cria uma nova tarefa.
+
+**Exemplo:**
 ```http
-POST /tarefas
+POST http://localhost:3000/tarefas
 Content-Type: application/json
 
 {
-  "descricao": "Minha nova tarefa"
+  "descricao": "Completar projeto",
+  "descricaoDetalhada": "Projeto de desenvolvimento web",
+  "categoriaId": null
 }
 ```
 
-### Atualizar uma tarefa
+**Resposta:**
+```json
+{
+  "mensagem": "Tarefa criada com sucesso!",
+  "tarefa": {
+    "id": 2,
+    "descricao": "Completar projeto"
+  }
+}
+```
 
+---
+
+### **PATCH /tarefas/:id**
+Atualiza uma tarefa existente (parcialmente).
+
+**Exemplo:**
 ```http
-PATCH /tarefas/:id
+PATCH http://localhost:3000/tarefas/1
 Content-Type: application/json
 
 {
-  "descricao": "Tarefa atualizada",
+  "descricao": "Estudar React avançado",
   "concluida": true
 }
 ```
 
-### Excluir uma tarefa
+---
 
+### **DELETE /tarefas/:id**
+Remove uma tarefa.
+
+**Exemplo:**
 ```http
-DELETE /tarefas/:id
+DELETE http://localhost:3000/tarefas/1
 ```
-
-## 🎯 Detalhes das Camadas
-
-### 📊 Model (`models/tarefaModel.js`)
-
-Responsável por:
-
-- Armazenar dados (em memória, por enquanto)
-- Implementar lógica de negócio
-- Operações CRUD (Create, Read, Update, Delete)
-
-**Funções principais:**
-
-- `obterTodasTarefas()`
-- `obterTarefaPorId(id)`
-- `criarNovaTarefa(descricao)`
-- `atualizarTarefa(id, descricao, status)`
-- `excluirTarefa(id)`
-
-### 🎮 Controller (`controllers/tarefaController.js`)
-
-Responsável por:
-
-- Receber requisições HTTP
-- Validar dados de entrada
-- Chamar métodos do Model
-- Retornar respostas HTTP apropriadas
-
-**Funções principais:**
-
-- `listarTarefas(req, res)`
-- `obterTarefa(req, res)`
-- `criarTarefa(req, res)`
-- `atualizarTarefa(req, res)`
-- `excluirTarefa(req, res)`
-
-### 🛣️ Routes (`routes/tarefaRoutes.js`)
-
-Responsável por:
-
-- Definir as rotas da API
-- Mapear URLs para controllers
-- Organizar endpoints por recurso
-
-### ⚙️ App (`app.js`)
-
-Responsável por:
-
-- Configurar middlewares
-- Registrar rotas
-- Configurar tratamento de erros
-- Exportar a aplicação configurada
-
-### 🖥️ Server (`server.js`)
-
-Responsável por:
-
-- Importar a aplicação
-- Iniciar o servidor na porta especificada
-- Separar lógica de configuração da inicialização
-
-## 🔮 Próximos Passos
-
-- [ ] Integrar banco de dados (MongoDB, PostgreSQL, etc.)
-- [ ] Adicionar autenticação e autorização
-- [ ] Implementar validação com bibliotecas (Joi, Yup)
-- [ ] Criar testes unitários e de integração
-- [ ] Adicionar frontend (React, Vue, etc.)
-- [ ] Implementar tratamento de erros centralizado
-- [ ] Adicionar paginação nas listagens
-- [ ] Documentar API com Swagger
-
-## 🛠️ Tecnologias
-
-- **Node.js**: Ambiente de execução JavaScript
-- **Express**: Framework web minimalista
-- **ES Modules**: Uso de `import/export` ao invés de `require`
-
-## 📝 Scripts Disponíveis
-
-```json
-{
-  "dev": "np src/server.js", // Inicia o servidor em modo desenvolvimento
-  "batata": "node src/index.js" // Executa o arquivo de teste
-}
-```
-
-## ⚠️ Observações
-
-- Os dados estão armazenados **em memória** e serão perdidos quando o servidor reiniciar
-- Para persistência de dados, será necessário integrar um banco de dados
-- O diretório `views/` está preparado para receber o frontend no futuro
-
-## 📖 Aprendizado
-
-Este projeto é ideal para entender:
-
-- ✅ Como estruturar uma API REST
-- ✅ O que é e como aplicar o padrão MVC
-- ✅ Separação de responsabilidades
-- ✅ Boas práticas de organização de código
-- ✅ Como preparar um projeto para crescer
 
 ---
 
-Desenvolvido para fins educacionais 🎓
+## 🎨 Características do Frontend
+
+- **Design moderno** com Tailwind CSS
+- **Interface responsiva** (desktop, tablet, mobile)
+- **Lista de tarefas interativa**:
+  - ✅ Adicionar tarefas
+  - ✅ Marcar como concluída
+  - ✅ Excluir tarefas
+  - ✅ Listar todas as tarefas
+- **Feedback visual** com mensagens de erro
+
+---
+
+## 🗄️ Modelo de Dados (Prisma)
+
+### **Task** (Tarefas)
+- `id` (Int) - ID único
+- `title` (String) - Título da tarefa
+- `description` (String?)- Descrição detalhada
+- `completed` (Boolean) - Status de conclusão
+- `createdAt` (DateTime) - Data de criação
+- `categoryId` (Int?) - ID da categoria (opcional)
+- `category` (Relation) - Relacionamento com Category
+
+### **Category** (Categorias)
+- `id` (Int) - ID único
+- `name` (String) - Nome da categoria (único)
+- `tasks` (Relation) - Array de tarefas
+
+---
+
+## 🔍 Testes (Postman/Insomnia)
+
+Para testar os endpoints, importe as requisições abaixo em **Postman** ou **Insomnia**:
+
+[Arquivo de exportação de requisições](./backend/requests.json) (se disponível)
+
+---
+
+## 📦 Dependências Principais
+
+### Backend
+- `express` - Framework web
+- `@prisma/client` - ORM para banco de dados
+- `cors` - Proteção de origem cruzada
+- `dotenv` - Variáveis de ambiente
+
+### Frontend
+- `react` - Biblioteca UI
+- `tailwindcss` - Framework CSS
+- `vite` - Bundler rápido
+
+---
+
+## 🐛 Troubleshooting
+
+### **Erro de conexão com MySQL**
+- Verifique se o servidor MySQL está rodando
+- Confirme as credenciais em `.env`
+- Teste a conexão: `mysql -u root -p -h localhost`
+
+### **Prisma Client não encontrado**
+```bash
+npx prisma generate
+```
+
+### **Porta 3000 ou 5173 já em uso**
+```bash
+# Mudar porta do backend em src/server.js
+const PORT = 3001;
+
+# Mudar porta do frontend em vite.config.js
+server: {
+  port: 5174
+}
+```
+
+---
+
+## 📝 Notas de Desenvolvimento
+
+- A aplicação usa **async/await** para operações assíncronas
+- O banco de dados está configurado para **MySQL**
+- Estilo global com **Tailwind CSS**
+- Rotas da API seguem padrão **REST**
+
+---
+
+## 📧 Contato
+
+**Aluno:** Jhenifer Salatti  
+**Turma:** 2º Bimestre | Desenvolvimento Web Semestre 2  
+**Professor:** (Conforme especificado)
+
+---
+
+## 📄 Licença
+
+Este projeto é fornecido como trabalho acadêmico.
+
+---
+
+**Última atualização:** 8 de maio de 2026
